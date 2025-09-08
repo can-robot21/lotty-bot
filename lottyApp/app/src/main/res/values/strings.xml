@@ -1,0 +1,79 @@
+<resources>
+    <string name="app_name">Lotty Bot Control</string>
+    
+    <!-- 연결 상태 모니터링 -->
+    <string name="status_connected">연결됨</string>
+    <string name="status_disconnected">연결 안됨</string>
+    <string name="status_connecting">연결 중...</string>
+    
+    <!-- 4W 로봇 제어 -->
+    <string name="forward">전진</string>
+    <string name="backward">후진</string>
+    <string name="left">좌회전</string>
+    <string name="right">우회전</string>
+    <string name="stop">정지</string>
+    <string name="emergency_stop">비상정지</string>
+    <string name="speed_format">속도: %d</string>
+    
+    <!-- 연결 관련 -->
+    <string name="connect">연결</string>
+    <string name="disconnect">해제</string>
+    <string name="connected">연결됨</string>
+    <string name="already_usb_connected">이미 USB로 연결되어 있습니다</string>
+    <string name="already_bt_connected">이미 블루투스로 연결되어 있습니다</string>
+    <string name="connect_first">먼저 USB 또는 블루투스를 연결하세요</string>
+    <string name="all_connections_disconnected">모든 연결 해제됨</string>
+    
+    <!-- 블루투스 관련 -->
+    <string name="bluetooth_not_supported">블루투스를 지원하지 않는 기기입니다</string>
+    <string name="bt_connection_attempt">블루투스 연결 시도: %s</string>
+    <string name="bt_connection_success">블루투스 연결 성공!</string>
+    <string name="bt_connection_failed">블루투스 연결 실패: %s</string>
+    <string name="bluetooth_socket_creation_failed">블루투스 소켓 생성 실패: %s</string>
+    <string name="device_not_found">디바이스를 찾을 수 없습니다</string>
+    
+    <!-- USB 관련 -->
+    <string name="no_usb_devices">USB Serial 장치를 찾을 수 없습니다</string>
+    <string name="usb_access_denied">USB 장치에 접근할 수 없습니다. 권한을 확인하세요.</string>
+    <string name="usb_permission_required">USB 권한이 필요합니다</string>
+    <string name="usb_connection_success">USB 연결 성공! (%d bps)</string>
+    <string name="usb_connection_failed">USB 연결 실패: %s</string>
+    <string name="usb_monitoring_error">USB 모니터링 오류: %s</string>
+    
+    <!-- STM32 관련 -->
+    <string name="stm32_error">STM32 오류 발생</string>
+    
+    <!-- 모터 관련 -->
+    <string name="motor_status">모터 상태: %s</string>
+    
+    <!-- 명령 관련 -->
+    <string name="command_sent">명령 전송: %s</string>
+    <string name="command_send_failed">명령 전송 실패: %s</string>
+    
+    <!-- 로그 -->
+    <string name="communication_log">통신 로그</string>
+    <string name="system_start">로봇 제어 시스템 시작...</string>
+    
+    <!-- Toast 메시지 -->
+    <string name="bluetooth_required">블루투스가 필요합니다</string>
+    <string name="bluetooth_permission_required">블루투스 권한이 필요합니다</string>
+    <string name="no_paired_devices">페어링된 디바이스가 없습니다</string>
+    <string name="disconnected_message">연결 해제됨</string>
+    
+    <!-- 로그 메시지 -->
+    <string name="bluetooth_activated">블루투스 활성화됨</string>
+    <string name="bluetooth_activation_cancelled">블루투스 활성화 취소됨</string>
+    <string name="bluetooth_permission_granted">블루투스 권한 승인됨</string>
+    <string name="bluetooth_permission_denied">블루투스 권한 거부됨</string>
+    <string name="no_paired_devices_log">페어링된 디바이스 없음</string>
+    <string name="disconnect_error">연결 해제 오류: %s</string>
+    <string name="bt_monitoring_error">블루투스 상태 모니터링 오류: %s</string>
+    <string name="bluetooth_permission_error">블루투스 권한 오류: %s</string>
+    
+    <!-- 응답 읽기 오류 -->
+    <string name="usb_response_read_error">USB 응답 읽기 오류: %s</string>
+    <string name="bt_response_read_error">블루투스 응답 읽기 오류: %s</string>
+    
+    <!-- 응답 파싱 -->
+    <string name="response_format">%s 응답: %s</string>
+</resources>

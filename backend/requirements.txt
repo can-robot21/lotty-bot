@@ -1,0 +1,15 @@
+Flask==2.3.3
+Flask-CORS==4.0.0
+Flask-SocketIO==5.3.6
+pydantic==2.4.2
+psutil==5.9.6
+schedule==1.2.0
+pyserial==3.5
+python-socketio==5.9.0
+python-engineio==4.7.1
+eventlet==0.33.3
+python-dotenv==1.0.0
+PyJWT==2.8.0
+SQLAlchemy==2.0.23
+cryptography==41.0.7
+Werkzeug==2.3.7

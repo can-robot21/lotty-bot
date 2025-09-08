@@ -1,0 +1,238 @@
+Timestamp,Level,Message
+00:05:34,INFO,Found 3 port(s)
+00:05:34,INFO,COM7: USB-SERIAL CH340(COM7) (Score: 100)
+00:05:34,INFO,COM8: 표준 Bluetooth에서 직렬 링크(COM8) (Score: 10)
+00:05:35,INFO,COM9: 표준 Bluetooth에서 직렬 링크(COM9) (Score: 10)
+00:05:35,INFO,Ready. Select port and press Connect.
+00:05:43,INFO,Connecting to COM7 @ 9600 baud...
+00:05:48,INFO,"RX< [INFO] No response to 'PING' command, but port is accessible"
+00:05:48,INFO,Connected to COM7 @ 9600
+00:05:49,INFO,Checking STM32...
+00:05:53,INFO,Debug Mode: ON
+00:06:01,INFO,STM32: No response
+00:06:01,INFO,PING: No response
+00:06:01,INFO,STATUS: No response
+00:06:01,INFO,HELP: No response
+00:06:03,INFO,=== UART Protocol Debug Test ===
+00:06:03,INFO,1. 지원되는 명령 테스트:
+00:06:03,INFO,테스트: ?
+00:06:03,INFO,"검증결과: True, 매핑: PING, 기대응답: PONG"
+00:06:03,INFO,Command mapped: ? -> PING
+00:06:08,WARNING,RX< [WARNING] No response received for 'PING' within 5.0s
+00:06:08,INFO,TX> PING (FAIL)
+00:06:08,INFO,전송결과: 실패
+00:06:08,INFO,테스트: P
+00:06:08,INFO,"검증결과: True, 매핑: PING, 기대응답: PONG"
+00:06:08,INFO,Command mapped: P -> PING
+00:06:13,WARNING,RX< [WARNING] No response received for 'PING' within 5.0s
+00:06:13,INFO,TX> PING (FAIL)
+00:06:13,INFO,전송결과: 실패
+00:06:13,INFO,테스트: S
+00:06:13,INFO,"검증결과: True, 매핑: STATUS, 기대응답: MOTORS"
+00:06:13,INFO,Command mapped: S -> STATUS
+00:06:18,WARNING,RX< [WARNING] No response received for 'STATUS' within 5.0s
+00:06:18,INFO,TX> STATUS (FAIL)
+00:06:18,INFO,전송결과: 실패
+00:06:19,INFO,테스트: M
+00:06:19,INFO,"검증결과: True, 매핑: MOTOR_TEST, 기대응답: Motor Test"
+00:06:19,INFO,Command mapped: M -> MOTOR_TEST
+00:06:24,WARNING,RX< [WARNING] No response received for 'MOTOR_TEST' within 5.0s
+00:06:24,INFO,TX> MOTOR_TEST (FAIL)
+00:06:24,INFO,전송결과: 실패
+00:06:24,INFO,테스트: H
+00:06:24,INFO,"검증결과: True, 매핑: HELP, 기대응답: Available Commands"
+00:06:24,INFO,Command mapped: H -> HELP
+00:06:29,WARNING,RX< [WARNING] No response received for 'HELP' within 5.0s
+00:06:29,INFO,TX> HELP (FAIL)
+00:06:29,INFO,전송결과: 실패
+00:06:29,INFO,테스트: I
+00:06:29,INFO,"검증결과: False, 매핑: I, 기대응답: 알 수 없는 명령: 'I'"
+00:06:29,WARNING,⚠️  Invalid command: I
+00:06:29,INFO,알 수 없는 명령: 'I'
+00:06:29,INFO,"지원되는 기본 명령: ?, P, S, M, F, B, L, R, X, H, I, V"
+00:06:29,INFO,전송결과: 실패
+00:06:30,INFO,테스트: V
+00:06:30,INFO,"검증결과: False, 매핑: V, 기대응답: 알 수 없는 명령: 'V'"
+00:06:30,WARNING,⚠️  Invalid command: V
+00:06:30,INFO,알 수 없는 명령: 'V'
+00:06:30,INFO,"지원되는 기본 명령: ?, P, S, M, F, B, L, R, X, H, I, V"
+00:06:30,INFO,전송결과: 실패
+00:06:30,INFO,테스트: F
+00:06:30,INFO,"검증결과: True, 매핑: FORWARD, 기대응답: Moving Forward"
+00:06:30,INFO,Command mapped: F -> FORWARD
+00:06:35,WARNING,RX< [WARNING] No response received for 'FORWARD' within 5.0s
+00:06:35,INFO,TX> FORWARD (FAIL)
+00:06:35,INFO,전송결과: 실패
+00:06:35,INFO,테스트: B
+00:06:35,INFO,"검증결과: True, 매핑: BACKWARD, 기대응답: Moving Backward"
+00:06:35,INFO,Command mapped: B -> BACKWARD
+00:06:41,WARNING,RX< [WARNING] No response received for 'BACKWARD' within 5.0s
+00:06:41,INFO,TX> BACKWARD (FAIL)
+00:06:41,INFO,전송결과: 실패
+00:06:41,INFO,테스트: L
+00:06:41,INFO,"검증결과: True, 매핑: LEFT, 기대응답: Turning Left"
+00:06:41,INFO,Command mapped: L -> LEFT
+00:06:46,WARNING,RX< [WARNING] No response received for 'LEFT' within 5.0s
+00:06:46,INFO,TX> LEFT (FAIL)
+00:06:46,INFO,전송결과: 실패
+00:06:46,INFO,테스트: R
+00:06:46,INFO,"검증결과: True, 매핑: RIGHT, 기대응답: Turning Right"
+00:06:46,INFO,Command mapped: R -> RIGHT
+00:06:51,WARNING,RX< [WARNING] No response received for 'RIGHT' within 5.0s
+00:06:51,INFO,TX> RIGHT (FAIL)
+00:06:51,INFO,전송결과: 실패
+00:06:52,INFO,테스트: X
+00:06:52,INFO,"검증결과: True, 매핑: STOP, 기대응답: Stopping"
+00:06:52,INFO,Command mapped: X -> STOP
+00:06:57,WARNING,RX< [WARNING] No response received for 'STOP' within 5.0s
+00:06:57,INFO,TX> STOP (FAIL)
+00:06:57,INFO,전송결과: 실패
+00:06:57,INFO,2. 미지원 명령 검증 테스트:
+00:06:57,INFO,테스트: STATUS
+00:06:57,INFO,"검증결과: True, 응답: MOTORS"
+00:06:57,INFO,매핑된 명령으로 전송: STATUS
+00:07:02,WARNING,RX< [WARNING] No response received for 'STATUS' within 5.0s
+00:07:02,INFO,TX> STATUS (FAIL)
+00:07:02,INFO,전송결과: 실패
+00:07:02,INFO,테스트: VERSION
+00:07:02,INFO,"검증결과: False, 응답: 명령 'VERSION'는 현재 STM32 펌웨어에서 지원되지 않음"
+00:07:03,INFO,테스트: HELLO
+00:07:03,INFO,"검증결과: False, 응답: 명령 'HELLO'는 현재 STM32 펌웨어에서 지원되지 않음"
+00:07:03,INFO,테스트: MODE_PC
+00:07:03,INFO,"검증결과: False, 응답: 명령 'MODE_PC'는 현재 STM32 펌웨어에서 지원되지 않음"
+00:07:03,INFO,테스트: FL_MOTOR_TEST
+00:07:03,INFO,"검증결과: False, 응답: 명령 'FL_MOTOR_TEST'는 현재 STM32 펌웨어에서 지원되지 않음"
+00:07:04,INFO,3. 프로토콜 요약:
+00:07:04,INFO,"지원 단일문자 명령: ?, P, S, M, F, B, L, R, X, H"
+00:07:04,INFO,"지원 문자열 명령: PING, STATUS, MOTOR_TEST, FORWARD, BACKWARD..."
+00:07:04,INFO,미지원 명령: 18개
+00:07:04,INFO,=== UART Protocol Debug 완료 ===
+00:07:04,INFO,연결 품질 측정 중...
+00:07:15,INFO,연결 품질: UNKNOWN
+00:07:24,INFO,=== 상세 연결 상태 점검 시작 ===
+00:07:24,INFO,연결 통계:
+00:07:24,INFO,"송신: 115 bytes, 19 commands"
+00:07:24,INFO,"수신: 0 bytes, 0 responses"
+00:07:24,INFO,오류: 0 errors
+00:07:24,INFO,하드웨어 상태:
+00:07:24,INFO,stm32: no_response
+00:07:24,INFO,ch340: connected
+00:07:24,INFO,motors: disconnected
+00:07:24,INFO,connection_quality: unknown
+00:07:35,INFO,연결 품질: unknown
+00:07:35,INFO,=== 상세 연결 상태 점검 완료 ===
+00:07:42,INFO,연결 품질 측정 중...
+00:07:53,INFO,연결 품질: UNKNOWN
+00:08:03,INFO,=== STM32 펌웨어 고급 진단 시작 ===
+00:08:03,INFO,=== STM32 펌웨어 고급 진단 완료 ===
+00:08:03,INFO,=== UART 파라미터 진단 ===
+00:08:03,INFO,현재 UART 설정:
+00:08:03,INFO,baudrate: 9600
+00:08:03,INFO,bytesize: 8
+00:08:03,INFO,parity: N
+00:08:03,INFO,stopbits: 1
+00:08:03,INFO,timeout: 5.0
+00:08:03,INFO,xonxoff: False
+00:08:03,INFO,rtscts: False
+00:08:03,INFO,dsrdtr: False
+00:08:03,INFO,현재 Baud Rate (9600) 테스트...
+00:08:03,INFO,현재 9600 baud 사용 중 (펌웨어와 일치)
+00:08:03,INFO,=== STM32 부트 상태 진단 ===
+00:08:03,INFO,STM32 Bootloader 감지 시도...
+00:08:03,INFO,STM32 Application 감지 시도...
+00:08:03,INFO,DTR reset 시도...
+00:08:04,INFO,추정되는 STM32 상태:
+00:08:04,INFO,- STM32 전원 문제
+00:08:04,INFO,- STM32 클럭 문제
+00:08:04,INFO,- STM32 UART 설정 불일치
+00:08:04,INFO,- STM32 펌웨어 손상
+00:08:04,INFO,- 하드웨어 연결 문제
+00:08:04,INFO,=== 하드웨어 핸드셰이크 진단 ===
+00:08:04,INFO,RTS/CTS 핸드셰이크 테스트...
+00:08:04,SUCCESS,RTS/CTS 비활성화: ✅ (기본 설정)
+00:08:04,INFO,신호선 상태:
+00:08:04,INFO,CTS: False
+00:08:04,INFO,DSR: False
+00:08:04,INFO,RI: False
+00:08:04,INFO,CD: False
+00:08:04,INFO,=== 고급 진단 결과 요약 ===
+00:08:04,SUCCESS,✅ 작동 가능한 Baud Rate: 9600
+00:08:04,INFO,🔍 STM32 상태 추정:
+00:08:04,INFO,• STM32 전원 문제
+00:08:04,INFO,• STM32 클럭 문제
+00:08:04,INFO,• STM32 UART 설정 불일치
+00:08:04,INFO,🔧 권장사항:
+00:08:04,INFO,3. STM32 보드 전원 공급 상태 확인
+00:08:04,INFO,4. STM32 펌웨어 재업로드 필요
+00:08:04,INFO,5. TX/RX 핀 연결 및 CH340 드라이버 확인
+00:08:04,INFO,6. STM32 Reset 버튼 눌러보기
+00:08:04,INFO,"7. 시리얼 모니터로 직접 테스트 (Arduino IDE, PuTTY 등)"
+00:08:04,INFO,=== 고급 진단 결과 요약 완료 ===
+00:08:11,INFO,Bluetooth 상태 점검 중...
+00:08:11,INFO,RX< === Bluetooth 회로 점검 시작 ===
+00:08:11,INFO,RX< STM32를 통한 Bluetooth 모듈 상태 확인...
+00:08:11,WARNING,RX< ⚠️  STM32 펌웨어에서 MODE_BT 명령 미지원
+00:08:11,INFO,RX< 기본 상태 확인으로 Bluetooth 간접 점검...
+00:08:15,WARNING,RX< [WARNING] No response received for 'STATUS' within 3.0s
+00:08:15,WARNING,RX< ⚠️  기본 상태 명령 응답 없음
+00:08:15,INFO,RX< PC측 Bluetooth 장치 검색...
+00:08:15,INFO,RX< [BT-INFO] Bluetooth 장치 검색 중...
+00:08:15,WARNING,RX< [BT-WARNING] Bluetooth library not available. Only serial port detection will work.
+00:08:15,INFO,RX< [BT-INFO] 발견된 Bluetooth 장치: 2개
+00:08:15,SUCCESS,RX< ✅ 2개 Bluetooth 장치 발견
+00:08:15,SUCCESS,RX< ✅ Bluetooth 모듈 후보 발견: 표준 Bluetooth에서 직렬 링크(COM8)
+00:08:15,WARNING,RX< ⚠️  Bluetooth 회로 부분적 문제
+00:08:15,INFO,RX< === Bluetooth 회로 점검 완료 ===
+00:08:15,INFO,BLUETOOTH 점검 완료: 1개 문제 발견
+00:08:18,INFO,PS2 회로 점검 중...
+00:08:18,INFO,RX< === PS2 회로 점검 시작 ===
+00:08:18,INFO,RX< PS2 컨트롤러 연결 상태 확인 중...
+00:08:18,WARNING,RX< ⚠️  STM32 펌웨어에서 MODE_PS2 명령 미지원
+00:08:18,INFO,RX< 기본 상태 확인으로 PS2 연결 상태 점검...
+00:08:18,INFO,RX< PS2 컨트롤러 물리적 연결 확인...
+00:08:22,WARNING,RX< [WARNING] No response received for 'S' within 4.0s
+00:08:22,WARNING,RX< ⚠️  기본 상태 명령도 응답 없음
+00:08:22,INFO,RX< 소프트웨어 SPI 통신 테스트...
+00:08:22,WARNING,RX< ⚠️  STM32 펌웨어에서 SPI 전용 테스트 명령 미지원
+00:08:22,INFO,RX< 기본 통신으로 SPI 간접 테스트...
+00:08:25,WARNING,RX< [WARNING] No response received for '?' within 3.0s
+00:08:25,WARNING,RX< ⚠️  기본 명령 ? 실패
+00:08:28,WARNING,RX< [WARNING] No response received for 'P' within 3.0s
+00:08:28,WARNING,RX< ⚠️  기본 명령 P 실패
+00:08:28,WARNING,RX< ⚠️  PS2 회로 부분적 문제
+00:08:28,INFO,RX< === PS2 회로 점검 완료 ===
+00:08:28,INFO,PS2 점검 완료: 1개 문제 발견
+00:08:28,INFO,PS2 회로 점검 중...
+00:08:28,INFO,RX< === PS2 회로 점검 시작 ===
+00:08:28,INFO,RX< PS2 컨트롤러 연결 상태 확인 중...
+00:08:28,WARNING,RX< ⚠️  STM32 펌웨어에서 MODE_PS2 명령 미지원
+00:08:28,INFO,RX< 기본 상태 확인으로 PS2 연결 상태 점검...
+00:08:28,INFO,RX< PS2 컨트롤러 물리적 연결 확인...
+00:08:32,WARNING,RX< [WARNING] No response received for 'S' within 4.0s
+00:08:32,WARNING,RX< ⚠️  기본 상태 명령도 응답 없음
+00:08:32,INFO,RX< 소프트웨어 SPI 통신 테스트...
+00:08:32,WARNING,RX< ⚠️  STM32 펌웨어에서 SPI 전용 테스트 명령 미지원
+00:08:32,INFO,RX< 기본 통신으로 SPI 간접 테스트...
+00:08:35,WARNING,RX< [WARNING] No response received for '?' within 3.0s
+00:08:35,WARNING,RX< ⚠️  기본 명령 ? 실패
+00:08:38,WARNING,RX< [WARNING] No response received for 'P' within 3.0s
+00:08:38,WARNING,RX< ⚠️  기본 명령 P 실패
+00:08:38,WARNING,RX< ⚠️  PS2 회로 부분적 문제
+00:08:38,INFO,RX< === PS2 회로 점검 완료 ===
+00:08:38,INFO,PS2 점검 완료: 1개 문제 발견
+00:08:38,INFO,UART 신호 테스트 시작...
+00:08:38,WARNING,⚠️  Invalid command: TEST_SIGNAL_1
+00:08:38,INFO,알 수 없는 명령: 'TEST_SIGNAL_1'
+00:08:38,INFO,대신 다음 명령을 시도해보세요: ? (기본 테스트)
+00:08:38,INFO,TEST_SIGNAL_1: 전송 실패
+00:08:39,WARNING,⚠️  Invalid command: TEST_SIGNAL_2
+00:08:39,INFO,알 수 없는 명령: 'TEST_SIGNAL_2'
+00:08:39,INFO,대신 다음 명령을 시도해보세요: ? (기본 테스트)
+00:08:39,INFO,TEST_SIGNAL_2: 전송 실패
+00:08:39,WARNING,⚠️  Invalid command: TEST_SIGNAL_3
+00:08:39,INFO,알 수 없는 명령: 'TEST_SIGNAL_3'
+00:08:39,INFO,대신 다음 명령을 시도해보세요: ? (기본 테스트)
+00:08:40,INFO,TEST_SIGNAL_3: 전송 실패
+00:08:40,INFO,UART 신호 테스트 완료
+00:09:09,WARNING,RX< [WARNING] No response received for 'STATUS' within 5.0s
+00:09:09,INFO,TX> STATUS (FAIL)

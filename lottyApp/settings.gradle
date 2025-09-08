@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        // 플러그인 저장소 설정
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        // 모든 모듈이 공유하는 저장소 설정
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' } // USB Serial 라이브러리용
+    }
+}
+
+rootProject.name = "LottyBotAndroid"
+include ':app'

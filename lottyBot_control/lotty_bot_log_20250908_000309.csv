@@ -1,0 +1,315 @@
+Timestamp,Level,Message
+23:48:25,INFO,Found 2 port(s)
+23:48:25,INFO,COM8: 표준 Bluetooth에서 직렬 링크(COM8) (Score: 10)
+23:48:25,INFO,COM9: 표준 Bluetooth에서 직렬 링크(COM9) (Score: 10)
+23:48:25,INFO,Ready. Select port and press Connect.
+23:54:17,INFO,Connecting to COM8 @ 9600 baud...
+23:54:24,INFO,"RX< [INFO] No response to 'PING' command, but port is accessible"
+23:54:24,INFO,Connected to COM8 @ 9600
+23:54:25,INFO,Disconnected
+23:54:25,INFO,RX< [INFO] Reader thread stopped
+23:54:35,INFO,Bluetooth 장치 검색 중...
+23:54:35,INFO,RX< [BT-INFO] Bluetooth 장치 검색 중...
+23:54:35,WARNING,RX< [BT-WARNING] Bluetooth library not available. Only serial port detection will work.
+23:54:35,INFO,RX< [BT-INFO] 발견된 Bluetooth 장치: 2개
+23:54:35,INFO,2개 Bluetooth 장치 발견
+23:54:47,INFO,Connecting to COM8 @ 9600 baud...
+23:54:54,INFO,"RX< [INFO] No response to 'PING' command, but port is accessible"
+23:54:54,INFO,Connected to COM8 @ 9600
+23:54:54,INFO,Found 3 port(s)
+23:54:54,INFO,COM7: USB-SERIAL CH340(COM7) (Score: 100)
+23:54:54,INFO,COM8: 표준 Bluetooth에서 직렬 링크(COM8) (Score: 10)
+23:54:54,INFO,COM9: 표준 Bluetooth에서 직렬 링크(COM9) (Score: 10)
+23:54:55,INFO,Checking STM32...
+23:55:07,INFO,STM32: No response
+23:55:07,INFO,PING: No response
+23:55:07,INFO,STATUS: No response
+23:55:07,INFO,HELP: No response
+23:55:16,INFO,=== 상세 연결 상태 점검 시작 ===
+23:55:16,INFO,연결 통계:
+23:55:16,INFO,"송신: 17 bytes, 3 commands"
+23:55:16,INFO,"수신: 0 bytes, 0 responses"
+23:55:16,INFO,오류: 0 errors
+23:55:16,INFO,하드웨어 상태:
+23:55:16,INFO,stm32: no_response
+23:55:16,INFO,ch340: connected
+23:55:16,INFO,motors: disconnected
+23:55:16,INFO,connection_quality: unknown
+23:55:27,INFO,연결 품질: unknown
+23:55:27,INFO,=== 상세 연결 상태 점검 완료 ===
+23:55:38,INFO,연결 품질 측정 중...
+23:55:49,INFO,연결 품질: UNKNOWN
+23:56:06,INFO,PS2 회로 점검 중...
+23:56:06,INFO,RX< === PS2 회로 점검 시작 ===
+23:56:06,INFO,RX< PS2 컨트롤러 연결 상태 확인 중...
+23:56:06,WARNING,RX< ⚠️  STM32 펌웨어에서 MODE_PS2 명령 미지원
+23:56:06,INFO,RX< 기본 상태 확인으로 PS2 연결 상태 점검...
+23:56:06,INFO,RX< PS2 컨트롤러 물리적 연결 확인...
+23:56:10,WARNING,RX< [WARNING] No response received for 'S' within 4.0s
+23:56:10,WARNING,RX< ⚠️  기본 상태 명령도 응답 없음
+23:56:10,INFO,RX< 소프트웨어 SPI 통신 테스트...
+23:56:10,WARNING,RX< ⚠️  STM32 펌웨어에서 SPI 전용 테스트 명령 미지원
+23:56:10,INFO,RX< 기본 통신으로 SPI 간접 테스트...
+23:56:13,WARNING,RX< [WARNING] No response received for '?' within 3.0s
+23:56:13,WARNING,RX< ⚠️  기본 명령 ? 실패
+23:56:16,WARNING,RX< [WARNING] No response received for 'P' within 3.0s
+23:56:16,WARNING,RX< ⚠️  기본 명령 P 실패
+23:56:16,WARNING,RX< ⚠️  PS2 회로 부분적 문제
+23:56:16,INFO,RX< === PS2 회로 점검 완료 ===
+23:56:16,INFO,PS2 점검 완료: 1개 문제 발견
+23:56:30,INFO,Bluetooth 상태 점검 중...
+23:56:30,INFO,RX< === Bluetooth 회로 점검 시작 ===
+23:56:30,INFO,RX< STM32를 통한 Bluetooth 모듈 상태 확인...
+23:56:30,WARNING,RX< ⚠️  STM32 펌웨어에서 MODE_BT 명령 미지원
+23:56:30,INFO,RX< 기본 상태 확인으로 Bluetooth 간접 점검...
+23:56:33,WARNING,RX< [WARNING] No response received for 'STATUS' within 3.0s
+23:56:33,WARNING,RX< ⚠️  기본 상태 명령 응답 없음
+23:56:33,INFO,RX< PC측 Bluetooth 장치 검색...
+23:56:33,INFO,RX< [BT-INFO] Bluetooth 장치 검색 중...
+23:56:33,WARNING,RX< [BT-WARNING] Bluetooth library not available. Only serial port detection will work.
+23:56:33,INFO,RX< [BT-INFO] 발견된 Bluetooth 장치: 2개
+23:56:33,SUCCESS,RX< ✅ 2개 Bluetooth 장치 발견
+23:56:33,SUCCESS,RX< ✅ Bluetooth 모듈 후보 발견: 표준 Bluetooth에서 직렬 링크(COM8)
+23:56:33,WARNING,RX< ⚠️  Bluetooth 회로 부분적 문제
+23:56:33,INFO,RX< === Bluetooth 회로 점검 완료 ===
+23:56:33,INFO,BLUETOOTH 점검 완료: 1개 문제 발견
+23:56:45,INFO,Bluetooth 상태 점검 중...
+23:56:45,INFO,RX< === Bluetooth 회로 점검 시작 ===
+23:56:45,INFO,RX< STM32를 통한 Bluetooth 모듈 상태 확인...
+23:56:45,WARNING,RX< ⚠️  STM32 펌웨어에서 MODE_BT 명령 미지원
+23:56:45,INFO,RX< 기본 상태 확인으로 Bluetooth 간접 점검...
+23:56:48,WARNING,RX< [WARNING] No response received for 'STATUS' within 3.0s
+23:56:48,WARNING,RX< ⚠️  기본 상태 명령 응답 없음
+23:56:48,INFO,RX< PC측 Bluetooth 장치 검색...
+23:56:48,INFO,RX< [BT-INFO] Bluetooth 장치 검색 중...
+23:56:48,WARNING,RX< [BT-WARNING] Bluetooth library not available. Only serial port detection will work.
+23:56:48,INFO,RX< [BT-INFO] 발견된 Bluetooth 장치: 2개
+23:56:48,SUCCESS,RX< ✅ 2개 Bluetooth 장치 발견
+23:56:48,SUCCESS,RX< ✅ Bluetooth 모듈 후보 발견: 표준 Bluetooth에서 직렬 링크(COM8)
+23:56:48,WARNING,RX< ⚠️  Bluetooth 회로 부분적 문제
+23:56:48,INFO,RX< === Bluetooth 회로 점검 완료 ===
+23:56:48,INFO,BLUETOOTH 점검 완료: 1개 문제 발견
+23:56:50,INFO,=== STM32 펌웨어 고급 진단 시작 ===
+23:56:50,INFO,=== STM32 펌웨어 고급 진단 완료 ===
+23:56:50,INFO,=== UART 파라미터 진단 ===
+23:56:50,INFO,현재 UART 설정:
+23:56:50,INFO,baudrate: 9600
+23:56:50,INFO,bytesize: 8
+23:56:50,INFO,parity: N
+23:56:50,INFO,stopbits: 1
+23:56:50,INFO,timeout: 5.0
+23:56:50,INFO,xonxoff: False
+23:56:50,INFO,rtscts: False
+23:56:50,INFO,dsrdtr: False
+23:56:50,INFO,현재 Baud Rate (9600) 테스트...
+23:56:50,INFO,현재 9600 baud 사용 중 (펌웨어와 일치)
+23:56:50,INFO,=== STM32 부트 상태 진단 ===
+23:56:50,INFO,STM32 Bootloader 감지 시도...
+23:56:50,INFO,STM32 Application 감지 시도...
+23:56:51,INFO,DTR reset 시도...
+23:56:52,INFO,추정되는 STM32 상태:
+23:56:52,INFO,- STM32 전원 문제
+23:56:53,INFO,- STM32 클럭 문제
+23:56:53,INFO,- STM32 UART 설정 불일치
+23:56:53,INFO,- STM32 펌웨어 손상
+23:56:53,INFO,- 하드웨어 연결 문제
+23:56:53,INFO,=== 하드웨어 핸드셰이크 진단 ===
+23:56:53,INFO,RTS/CTS 핸드셰이크 테스트...
+23:56:53,SUCCESS,RTS/CTS 비활성화: ✅ (기본 설정)
+23:56:53,INFO,신호선 상태:
+23:56:53,INFO,CTS: True
+23:56:53,INFO,DSR: True
+23:56:53,INFO,RI: False
+23:56:53,INFO,CD: False
+23:56:53,INFO,=== 고급 진단 결과 요약 ===
+23:56:53,SUCCESS,✅ 작동 가능한 Baud Rate: 9600
+23:56:53,INFO,🔍 STM32 상태 추정:
+23:56:53,INFO,• STM32 전원 문제
+23:56:53,INFO,• STM32 클럭 문제
+23:56:53,INFO,• STM32 UART 설정 불일치
+23:56:53,INFO,🔧 권장사항:
+23:56:53,INFO,3. STM32 보드 전원 공급 상태 확인
+23:56:53,INFO,4. STM32 펌웨어 재업로드 필요
+23:56:53,INFO,5. TX/RX 핀 연결 및 CH340 드라이버 확인
+23:56:53,INFO,6. STM32 Reset 버튼 눌러보기
+23:56:53,INFO,"7. 시리얼 모니터로 직접 테스트 (Arduino IDE, PuTTY 등)"
+23:56:53,INFO,=== 고급 진단 결과 요약 완료 ===
+23:57:14,INFO,Debug Mode: ON
+23:57:50,WARNING,RX< [WARNING] No response received for 'FORWARD' within 5.0s
+23:57:50,INFO,TX> FORWARD (FAIL)
+23:57:55,WARNING,RX< [WARNING] No response received for 'FORWARD' within 5.0s
+23:57:55,INFO,TX> FORWARD (FAIL)
+23:57:55,INFO,=== UART Protocol Debug Test ===
+23:57:55,INFO,1. 지원되는 명령 테스트:
+23:57:55,INFO,테스트: ?
+23:57:55,INFO,"검증결과: True, 매핑: PING, 기대응답: PONG"
+23:57:55,INFO,Command mapped: ? -> PING
+23:58:00,WARNING,RX< [WARNING] No response received for 'PING' within 5.0s
+23:58:00,INFO,TX> PING (FAIL)
+23:58:00,INFO,전송결과: 실패
+23:58:01,INFO,테스트: P
+23:58:01,INFO,"검증결과: True, 매핑: PING, 기대응답: PONG"
+23:58:01,INFO,Command mapped: P -> PING
+23:58:06,WARNING,RX< [WARNING] No response received for 'PING' within 5.0s
+23:58:06,INFO,TX> PING (FAIL)
+23:58:06,INFO,전송결과: 실패
+23:58:06,INFO,테스트: S
+23:58:06,INFO,"검증결과: True, 매핑: STATUS, 기대응답: MOTORS"
+23:58:06,INFO,Command mapped: S -> STATUS
+23:58:11,WARNING,RX< [WARNING] No response received for 'STATUS' within 5.0s
+23:58:11,INFO,TX> STATUS (FAIL)
+23:58:11,INFO,전송결과: 실패
+23:58:12,INFO,테스트: M
+23:58:12,INFO,"검증결과: True, 매핑: MOTOR_TEST, 기대응답: Motor Test"
+23:58:12,INFO,Command mapped: M -> MOTOR_TEST
+23:58:17,WARNING,RX< [WARNING] No response received for 'MOTOR_TEST' within 5.0s
+23:58:17,INFO,TX> MOTOR_TEST (FAIL)
+23:58:17,INFO,전송결과: 실패
+23:58:17,INFO,테스트: H
+23:58:17,INFO,"검증결과: True, 매핑: HELP, 기대응답: Available Commands"
+23:58:17,INFO,Command mapped: H -> HELP
+23:58:22,WARNING,RX< [WARNING] No response received for 'HELP' within 5.0s
+23:58:22,INFO,TX> HELP (FAIL)
+23:58:22,INFO,전송결과: 실패
+23:58:22,INFO,테스트: I
+23:58:22,INFO,"검증결과: False, 매핑: I, 기대응답: 알 수 없는 명령: 'I'"
+23:58:22,WARNING,⚠️  Invalid command: I
+23:58:22,INFO,알 수 없는 명령: 'I'
+23:58:22,INFO,"지원되는 기본 명령: ?, P, S, M, F, B, L, R, X, H, I, V"
+23:58:22,INFO,전송결과: 실패
+23:58:23,INFO,테스트: V
+23:58:23,INFO,"검증결과: False, 매핑: V, 기대응답: 알 수 없는 명령: 'V'"
+23:58:23,WARNING,⚠️  Invalid command: V
+23:58:23,INFO,알 수 없는 명령: 'V'
+23:58:23,INFO,"지원되는 기본 명령: ?, P, S, M, F, B, L, R, X, H, I, V"
+23:58:23,INFO,전송결과: 실패
+23:58:23,INFO,테스트: F
+23:58:23,INFO,"검증결과: True, 매핑: FORWARD, 기대응답: Moving Forward"
+23:58:23,INFO,Command mapped: F -> FORWARD
+23:58:28,WARNING,RX< [WARNING] No response received for 'FORWARD' within 5.0s
+23:58:28,INFO,TX> FORWARD (FAIL)
+23:58:28,INFO,전송결과: 실패
+23:58:28,INFO,테스트: B
+23:58:28,INFO,"검증결과: True, 매핑: BACKWARD, 기대응답: Moving Backward"
+23:58:28,INFO,Command mapped: B -> BACKWARD
+23:58:33,WARNING,RX< [WARNING] No response received for 'BACKWARD' within 5.0s
+23:58:34,INFO,TX> BACKWARD (FAIL)
+23:58:34,INFO,전송결과: 실패
+23:58:34,INFO,테스트: L
+23:58:34,INFO,"검증결과: True, 매핑: LEFT, 기대응답: Turning Left"
+23:58:34,INFO,Command mapped: L -> LEFT
+23:58:39,WARNING,RX< [WARNING] No response received for 'LEFT' within 5.0s
+23:58:39,INFO,TX> LEFT (FAIL)
+23:58:39,INFO,전송결과: 실패
+23:58:39,INFO,테스트: R
+23:58:39,INFO,"검증결과: True, 매핑: RIGHT, 기대응답: Turning Right"
+23:58:39,INFO,Command mapped: R -> RIGHT
+23:58:44,WARNING,RX< [WARNING] No response received for 'RIGHT' within 5.0s
+23:58:44,INFO,TX> RIGHT (FAIL)
+23:58:44,INFO,전송결과: 실패
+23:58:45,INFO,테스트: X
+23:58:45,INFO,"검증결과: True, 매핑: STOP, 기대응답: Stopping"
+23:58:45,INFO,Command mapped: X -> STOP
+23:58:50,WARNING,RX< [WARNING] No response received for 'STOP' within 5.0s
+23:58:50,INFO,TX> STOP (FAIL)
+23:58:50,INFO,전송결과: 실패
+23:58:50,INFO,2. 미지원 명령 검증 테스트:
+23:58:50,INFO,테스트: STATUS
+23:58:50,INFO,"검증결과: True, 응답: MOTORS"
+23:58:50,INFO,매핑된 명령으로 전송: STATUS
+23:58:55,WARNING,RX< [WARNING] No response received for 'STATUS' within 5.0s
+23:58:55,INFO,TX> STATUS (FAIL)
+23:58:55,INFO,전송결과: 실패
+23:58:55,INFO,테스트: VERSION
+23:58:55,INFO,"검증결과: False, 응답: 명령 'VERSION'는 현재 STM32 펌웨어에서 지원되지 않음"
+23:58:56,INFO,테스트: HELLO
+23:58:56,INFO,"검증결과: False, 응답: 명령 'HELLO'는 현재 STM32 펌웨어에서 지원되지 않음"
+23:58:56,INFO,테스트: MODE_PC
+23:58:56,INFO,"검증결과: False, 응답: 명령 'MODE_PC'는 현재 STM32 펌웨어에서 지원되지 않음"
+23:58:56,INFO,테스트: FL_MOTOR_TEST
+23:58:56,INFO,"검증결과: False, 응답: 명령 'FL_MOTOR_TEST'는 현재 STM32 펌웨어에서 지원되지 않음"
+23:58:57,INFO,3. 프로토콜 요약:
+23:58:57,INFO,"지원 단일문자 명령: ?, P, S, M, F, B, L, R, X, H"
+23:58:57,INFO,"지원 문자열 명령: PING, STATUS, MOTOR_TEST, FORWARD, BACKWARD..."
+23:58:57,INFO,미지원 명령: 18개
+23:58:57,INFO,=== UART Protocol Debug 완료 ===
+23:59:21,WARNING,RX< [WARNING] No response received for 'FORWARD' within 5.0s
+23:59:21,INFO,TX> FORWARD (FAIL)
+23:59:24,INFO,Disconnected
+23:59:24,INFO,RX< [INFO] Reader thread stopped
+23:59:32,INFO,Bluetooth 상태 점검 중...
+23:59:32,INFO,RX< === Bluetooth 회로 점검 시작 ===
+23:59:32,INFO,RX< STM32를 통한 Bluetooth 모듈 상태 확인...
+23:59:32,WARNING,RX< ⚠️  STM32 펌웨어에서 MODE_BT 명령 미지원
+23:59:32,INFO,RX< 기본 상태 확인으로 Bluetooth 간접 점검...
+23:59:32,INFO,RX< PC측 Bluetooth 장치 검색...
+23:59:32,INFO,RX< [BT-INFO] Bluetooth 장치 검색 중...
+23:59:32,WARNING,RX< [BT-WARNING] Bluetooth library not available. Only serial port detection will work.
+23:59:32,INFO,RX< [BT-INFO] 발견된 Bluetooth 장치: 2개
+23:59:32,SUCCESS,RX< ✅ 2개 Bluetooth 장치 발견
+23:59:32,SUCCESS,RX< ✅ Bluetooth 모듈 후보 발견: 표준 Bluetooth에서 직렬 링크(COM8)
+23:59:32,SUCCESS,RX< ✅ Bluetooth 회로 정상
+23:59:32,INFO,RX< === Bluetooth 회로 점검 완료 ===
+23:59:32,INFO,BLUETOOTH 점검 완료: 정상
+23:59:41,INFO,Bluetooth 장치 검색 중...
+23:59:41,INFO,RX< [BT-INFO] Bluetooth 장치 검색 중...
+23:59:41,WARNING,RX< [BT-WARNING] Bluetooth library not available. Only serial port detection will work.
+23:59:41,INFO,RX< [BT-INFO] 발견된 Bluetooth 장치: 2개
+23:59:41,INFO,2개 Bluetooth 장치 발견
+23:59:53,INFO,Bluetooth 상태 점검 중...
+23:59:53,INFO,RX< === Bluetooth 회로 점검 시작 ===
+23:59:53,INFO,RX< STM32를 통한 Bluetooth 모듈 상태 확인...
+23:59:53,WARNING,RX< ⚠️  STM32 펌웨어에서 MODE_BT 명령 미지원
+23:59:53,INFO,RX< 기본 상태 확인으로 Bluetooth 간접 점검...
+23:59:53,INFO,RX< PC측 Bluetooth 장치 검색...
+23:59:53,INFO,RX< [BT-INFO] Bluetooth 장치 검색 중...
+23:59:53,WARNING,RX< [BT-WARNING] Bluetooth library not available. Only serial port detection will work.
+23:59:53,INFO,RX< [BT-INFO] 발견된 Bluetooth 장치: 2개
+23:59:53,SUCCESS,RX< ✅ 2개 Bluetooth 장치 발견
+23:59:53,SUCCESS,RX< ✅ Bluetooth 모듈 후보 발견: 표준 Bluetooth에서 직렬 링크(COM8)
+23:59:53,SUCCESS,RX< ✅ Bluetooth 회로 정상
+23:59:53,INFO,RX< === Bluetooth 회로 점검 완료 ===
+23:59:53,INFO,BLUETOOTH 점검 완료: 정상
+00:00:02,INFO,Bluetooth 장치 검색 중...
+00:00:02,INFO,RX< [BT-INFO] Bluetooth 장치 검색 중...
+00:00:02,WARNING,RX< [BT-WARNING] Bluetooth library not available. Only serial port detection will work.
+00:00:02,INFO,RX< [BT-INFO] 발견된 Bluetooth 장치: 2개
+00:00:02,INFO,2개 Bluetooth 장치 발견
+00:00:08,INFO,Cannot send FORWARD: Not connected
+00:00:10,INFO,Cannot send BACKWARD: Not connected
+00:00:12,INFO,Cannot send LEFT: Not connected
+00:00:13,INFO,Cannot send LEFT: Not connected
+00:00:14,INFO,Cannot send RIGHT: Not connected
+00:00:23,INFO,Cannot send STATUS: Not connected
+00:00:37,INFO,Connecting to COM7 @ 9600 baud...
+00:00:42,INFO,"RX< [INFO] No response to 'PING' command, but port is accessible"
+00:00:42,INFO,Connected to COM7 @ 9600
+00:00:43,INFO,Checking STM32...
+00:00:57,WARNING,RX< [WARNING] No response received for 'FORWARD' within 5.0s
+00:00:57,INFO,TX> FORWARD (FAIL)
+00:00:57,INFO,STM32: No response
+00:00:57,INFO,PING: No response
+00:00:57,INFO,STATUS: No response
+00:00:57,INFO,HELP: No response
+00:01:02,WARNING,RX< [WARNING] No response received for 'BACKWARD' within 5.0s
+00:01:02,INFO,TX> BACKWARD (FAIL)
+00:01:07,WARNING,RX< [WARNING] No response received for 'LEFT' within 5.0s
+00:01:07,INFO,TX> LEFT (FAIL)
+00:01:12,WARNING,RX< [WARNING] No response received for 'RIGHT' within 5.0s
+00:01:12,INFO,TX> RIGHT (FAIL)
+00:01:50,INFO,=== Checking All Hardware ===
+00:01:50,INFO,Checking STM32...
+00:01:51,INFO,Checking CH340...
+00:01:51,INFO,CH340: Connected
+00:01:52,INFO,Checking Motors...
+00:01:53,INFO,연결 품질 측정 중...
+00:01:57,INFO,Motors: All failed
+00:01:57,INFO,FL: No response
+00:01:57,INFO,FR: No response
+00:01:57,INFO,RL: No response
+00:01:57,INFO,RR: No response
+00:02:02,INFO,STM32: No response
+00:02:02,INFO,PING: No response
+00:02:02,INFO,STATUS: No response
+00:02:02,INFO,HELP: No response
+00:02:04,INFO,연결 품질: UNKNOWN

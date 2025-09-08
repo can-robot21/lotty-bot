@@ -1,0 +1,23 @@
+# Lotty 4W Controller Requirements
+# Core dependencies for STM32 communication and control
+
+# Serial communication
+pyserial>=3.5
+
+# GUI framework (built-in with Python)
+# tkinter - included with Python standard library
+
+# Additional utilities (optional)
+# colorama>=0.4.4  # For colored console output
+# psutil>=5.8.0    # For system monitoring
+
+# Development dependencies (optional)
+# pytest>=6.0.0    # For testing
+# black>=21.0.0    # For code formatting
+# flake8>=3.8.0    # For linting
+
+# Bluetooth support (optional)
+pybluez>=0.23
+
+# Note: If pybluez installation fails, the application will work without Bluetooth
+# Focus is on CH340-based serial communication with STM32

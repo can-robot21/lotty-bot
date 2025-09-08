@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4W 로봇 제어 및 학습 관리 대시보드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="./new.js"></script>
+    <script src="./new2.js"></script>
+    <script src="./new3.js"></script>
+    <script src="./new4.js"></script>
+    <script src="./local-control.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .sidebar {
+            width: 16rem;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            background-color: #1f2937;
+            z-index: 50;
+        }
+        .main-content {
+            margin-left: 16rem;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+        
+        /* T-pose 애니메이션 */
+        @keyframes tpose {
+            0%, 100% { transform: rotateY(0deg); }
+            50% { transform: rotateY(180deg); }
+        }
+        
+        /* 상태 버튼 애니메이션 */
+        .status-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .status-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* 로그 엔트리 애니메이션 */
+        .log-entry {
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 캐릭터 애니메이션 컨테이너 */
+        .character-animation {
+            transition: all 0.3s ease;
+        }
+        
+        /* 카메라 피드 오버레이 */
+        .camera-overlay {
+            transition: opacity 0.3s ease;
+        }
+        
+        /* 답변 길이 선택 스타일링 */
+        #responseLength {
+            background-color: white;
+            border: 1px solid #d1d5db;
+            transition: border-color 0.2s ease;
+        }
+        
+        #responseLength:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        /* 채팅 메시지 스타일링 */
+        .chat-message {
+            word-wrap: break-word;
+            max-width: 80%;
+        }
+        
+        .chat-message.user {
+            margin-left: auto;
+        }
+        
+        .chat-message.bot {
+            margin-right: auto;
+        }
+        
+        /* 로딩 애니메이션 */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .loading-message {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="p-6">
+            <h1 class="text-xl font-bold text-white mb-8">4W 로봇 시스템</h1>
+            
+            <!-- User Info -->
+            <div class="mb-6 p-4 bg-gray-700 rounded-lg">
+                <p class="text-sm text-gray-300">사용자</p>
+                <p id="currentUserEmailAside" class="text-white font-medium"></p>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="space-y-2">
+                <a href="#dashboardHome" class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-300 hover:bg-blue-700 hover:text-white transition">
+                    <span>🏠</span>
+                    <span>대시보드 홈</span>
+                </a>
+                <a href="#map" class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-300 hover:bg-blue-700 hover:text-white transition">
+                    <span>🗺️</span>
+                    <span>지도 및 경로</span>
+                </a>
+                <a href="#learning" class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-300 hover:bg-blue-700 hover:text-white transition">
+                    <span>📚</span>
+                    <span>영어 학습</span>
+                </a>
+                <a href="#rearCamera" class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-300 hover:bg-blue-700 hover:text-white transition">
+                    <span>📹</span>
+                    <span>이미지 처리</span>
+                </a>
+                <a href="#character" class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-300 hover:bg-blue-700 hover:text-white transition">
+                    <span>🤖</span>
+                    <span>캐릭터 & 액션</span>
+                </a>
+                <a href="#localDevice" class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-300 hover:bg-blue-700 hover:text-white transition">
+                    <span>🔗</span>
+                    <span>로컬 기기 연결</span>
+                </a>
+                <a href="#mechanismControl" class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-300 hover:bg-blue-700 hover:text-white transition">
+                    <span>🎮</span>
+                    <span>4W 메카넘 제어</span>
+                </a>
+                <a href="#system" class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-300 hover:bg-blue-700 hover:text-white transition">
+                    <span>⚙️</span>
+                    <span>시스템 관리</span>
+                </a>
+            </nav>
+
+            <!-- Logout Button -->
+            <div class="mt-8">
+                <button id="logoutButtonAside" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-lg text-sm transition">
+                    로그아웃
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content p-8 bg-gray-100 min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-md rounded-lg p-6 mb-8 flex justify-between items-center">
+            <div>
+                <h2 id="currentSectionTitle" class="text-2xl font-semibold text-gray-800">대시보드 홈</h2>
+                <p class="text-sm text-gray-500">로봇의 상태를 확인하고 제어하세요.</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span id="currentUserEmail" class="text-sm text-gray-600"></span>
+                <button id="logoutButton" class="bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-lg text-sm transition">
+                    로그아웃
+                </button>
+            </div>
+        </header>
+
+        <!-- 대시보드 홈 섹션 (기본으로 표시될 수 있음) -->
+        <section id="dashboardHome" class="content-section p-4 bg-white rounded-lg shadow-md">
+            <h2 class="text-2xl font-bold mb-4">대시보드 개요</h2>
+            <p class="mb-6 text-gray-600">
+                이곳에서 로봇의 주요 상태 정보, 알림, 빠른 작업 등을 확인할 수 있습니다.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-blue-100 p-6 rounded-lg shadow">
+                    <h3 class="font-bold text-lg mb-2">로봇 상태</h3>
+                    <p>배터리: <span id="robotBattery">87%</span></p>
+                    <p>연결 상태: <span id="robotConnection">양호</span></p>
+                </div>
+                <div class="bg-green-100 p-6 rounded-lg shadow">
+                    <h3 class="font-bold text-lg mb-2">최근 활동</h3>
+                    <p>마지막 영어 학습: 어제</p>
+                </div>
+                <div class="bg-yellow-100 p-6 rounded-lg shadow">
+                    <h3 class="font-bold text-lg mb-2">알림</h3>
+                    <p>새로운 학습 코스 업데이트!</p>
+                </div>
+            </div>
+            
+            <!-- 상태 점검/강제 초기화 섹션 -->
+            <div class="bg-gray-50 p-6 rounded-lg">
+                <h3 class="font-bold text-lg mb-4">시스템 상태 점검</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto mb-2 bg-blue-500 rounded-full flex items-center justify-center">
+                            <span class="text-white text-xl">📶</span>
+                        </div>
+                        <p class="text-sm font-medium">WiFi</p>
+                        <button id="wifiStatusBtn" class="mt-1 px-3 py-1 bg-green-500 text-white text-xs rounded hover:bg-green-600">연결됨</button>
+                        <button id="wifiResetBtn" class="mt-1 px-3 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-600">강제초기화</button>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto mb-2 bg-blue-500 rounded-full flex items-center justify-center">
+                            <span class="text-white text-xl">🔵</span>
+                        </div>
+                        <p class="text-sm font-medium">Bluetooth</p>
+                        <button id="bluetoothStatusBtn" class="mt-1 px-3 py-1 bg-green-500 text-white text-xs rounded hover:bg-green-600">연결됨</button>
+                        <button id="bluetoothResetBtn" class="mt-1 px-3 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-600">강제초기화</button>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto mb-2 bg-blue-500 rounded-full flex items-center justify-center">
+                            <span class="text-white text-xl">⚡</span>
+                        </div>
+                        <p class="text-sm font-medium">STM32</p>
+                        <button id="stm32StatusBtn" class="mt-1 px-3 py-1 bg-green-500 text-white text-xs rounded hover:bg-green-600">정상</button>
+                        <button id="stm32ResetBtn" class="mt-1 px-3 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-600">강제초기화</button>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto mb-2 bg-blue-500 rounded-full flex items-center justify-center">
+                            <span class="text-white text-xl">🌐</span>
+                        </div>
+                        <p class="text-sm font-medium">API</p>
+                        <button id="apiStatusBtn" class="mt-1 px-3 py-1 bg-green-500 text-white text-xs rounded hover:bg-green-600">정상</button>
+                        <button id="apiResetBtn" class="mt-1 px-3 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-600">강제초기화</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 지도 및 경로 섹션 -->
+        <section id="map" class="content-section" style="display: none;">
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold mb-4">지도 및 경로 설정</h2>
+                <p class="mb-6 text-gray-600">
+                    로봇의 현재 위치를 확인하고, 이동 경로를 설정하거나 자율 주행을 시작할 수 있습니다.
+                </p>
+                
+                <!-- 지도 제어 버튼들 -->
+                <div class="mb-4 flex flex-wrap gap-2">
+                    <button id="currentLocationBtn" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        📍 현재 위치 표시
+                    </button>
+                    <button id="mapResetBtn" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        🔄 지도 리셋
+                    </button>
+                    <button id="mapBackupBtn" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        💾 지도 백업
+                    </button>
+                    <button id="mapDownloadBtn" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        ⬇️ 지도 다운로드
+                    </button>
+                    <button id="drawMapBtn" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        ✏️ 맵 그리기
+                    </button>
+                    <button id="addLocationBtn" class="bg-teal-500 hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        ➕ 위치 추가
+                    </button>
+                </div>
+                
+                <div class="bg-gray-200 h-96 rounded-md mb-4 flex items-center justify-center relative">
+                    <canvas id="mapCanvas" class="w-full h-full"></canvas>
+                    <p id="mapPlaceholderText" class="text-gray-500 absolute">지도 로딩 중...</p>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button id="clearPathBtn" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-lg transition">경로 초기화</button>
+                    <button class="bg-teal-500 hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg transition">자율 주행 시작</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 영어 학습 섹션 -->
+        <section id="learning" class="content-section" style="display: none;">
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold mb-4">영어 학습 기능</h2>
+                <p class="mb-6 text-gray-600">
+                    로봇과 함께 영어를 학습하는 공간입니다. 다양한 코스를 선택하여 체계적으로 학습하거나, 대화 시나리오를 통해 로봇과 자유롭게 대화하며 실전 감각을 키울 수 있습니다. 학습 진행 상황은 차트로 시각화됩니다.
+                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="p-6 bg-gray-50 rounded-lg">
+                        <h3 class="font-bold text-lg mb-2">대화 학습</h3>
+                        <div id="chatMessages" class="bg-white p-4 rounded-md h-64 overflow-y-auto border" aria-live="polite" aria-atomic="true">
+                            <!-- 채팅 메시지 표시 영역 -->
+                            <div class="text-center text-gray-500 text-sm py-8">
+                                영어 학습을 시작해보세요! 🎓
+                            </div>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <!-- 답변 길이 선택 -->
+                            <div class="flex items-center space-x-2">
+                                <label for="responseLength" class="text-sm font-medium text-gray-700">답변 길이:</label>
+                                <select id="responseLength" class="p-1 border rounded-md text-sm">
+                                    <option value="30">30자</option>
+                                    <option value="100">100자</option>
+                                    <option value="200">200자</option>
+                                    <option value="free" selected>자유</option>
+                                </select>
+                            </div>
+                            <!-- 메시지 입력 -->
+                            <div class="flex space-x-2">
+                                <input id="chatInput" type="text" placeholder="메시지를 입력하거나 마이크 버튼을 누르세요" class="flex-1 p-2 border rounded-md" aria-label="메시지 입력창">
+                                <button id="chatSendButton" class="bg-blue-500 text-white p-2 rounded-lg hover:bg-blue-600" aria-label="음성 입력 또는 메시지 전송">🎤</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-gray-50 rounded-lg">
+                        <h3 class="font-bold text-lg mb-2">학습 진행 상황</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="learningProgressChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 후방 카메라 섹션 추가 -->
+        <section id="rearCamera" class="content-section" style="display: none;">
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold mb-4">이미지 처리</h2>
+                <p class="mb-6 text-gray-600">
+                    카메라를 통한 이미지 처리 및 인식 기능을 제공합니다.
+                </p>
+                
+                <!-- 카메라 선택 및 제어 -->
+                <div class="mb-4 flex flex-wrap gap-2">
+                    <button id="frontCameraBtn" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        📷 전방 카메라
+                    </button>
+                    <button id="rearCameraBtn" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        📹 후방 카메라
+                    </button>
+                    <button id="toggleCameraBtn" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        ⏸️ 카메라 ON/OFF
+                    </button>
+                    <button id="captureImageBtn" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        📸 촬영
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <!-- 메인 카메라 화면 -->
+                    <div class="lg:col-span-2">
+                        <div id="cameraFeedContainer" class="bg-black w-full rounded-lg shadow-inner relative" style="aspect-ratio: 16 / 9;">
+                            <p class="text-white text-center p-10">카메라 피드를 여기에 표시합니다.</p>
+                            <!-- 이미지 추적 인식 결과 오버레이 -->
+                            <div id="trackingOverlay" class="absolute top-0 left-0 w-full h-full pointer-events-none" style="display: none;">
+                                <div class="absolute top-4 left-4 bg-red-500 text-white px-2 py-1 rounded text-sm">
+                                    추적 중: <span id="trackingTarget">사람</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 촬영된 이미지 썸네일 -->
+                    <div class="lg:col-span-1">
+                        <h3 class="font-bold text-lg mb-2">촬영된 이미지 (최대 5개)</h3>
+                        <div id="capturedImages" class="space-y-2">
+                            <!-- 썸네일들이 여기에 동적으로 추가됩니다 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 이미지 인식 결과 -->
+                <div id="recognitionResults" class="mt-4 p-4 bg-gray-100 rounded-lg" style="display: none;">
+                    <h3 class="font-bold text-lg mb-2">이미지 인식 결과</h3>
+                    <div id="recognitionContent" class="text-sm">
+                        <!-- 인식 결과가 여기에 표시됩니다 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 캐릭터 & 액션 섹션 -->
+        <section id="character" class="content-section" style="display: none;">
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold mb-4">캐릭터 & 액션</h2>
+                <p class="mb-6 text-gray-600">
+                    로봇의 캐릭터(목소리, 표정 등)를 설정하거나 다양한 액션(춤, 인사 등)을 지시할 수 있습니다.
+                </p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- 왼쪽: 캐릭터 애니메이션 샘플 -->
+                    <div class="bg-gray-100 p-6 rounded-lg">
+                        <h3 class="font-bold text-lg mb-4">캐릭터 애니메이션 샘플</h3>
+                        <div id="characterAnimation" class="bg-white h-64 rounded-lg flex items-center justify-center border-2 border-dashed border-gray-300">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">🤖</div>
+                                <p class="text-gray-600">캐릭터 애니메이션이 여기에 표시됩니다</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 오른쪽: 액션 제어 -->
+                    <div class="bg-gray-100 p-6 rounded-lg">
+                        <h3 class="font-bold text-lg mb-4">액션 제어</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">액션 선택</label>
+                                <select id="actionSelect" class="w-full p-2 border rounded-lg">
+                                    <option value="">액션을 선택하세요</option>
+                                    <option value="dance">춤추기</option>
+                                    <option value="wave">인사하기</option>
+                                    <option value="walk">걷기</option>
+                                    <option value="turn">돌기</option>
+                                    <option value="custom">커스텀 액션</option>
+                                </select>
+                            </div>
+                            <button id="executeActionBtn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                                액션 실행
+                            </button>
+                            <button id="tposeBtn" class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                                T-포즈
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 로컬 기기 연결 섹션 -->
+        <section id="localDevice" class="content-section" style="display: none;">
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold mb-4">로컬 기기 연결</h2>
+                <p class="mb-6 text-gray-600">
+                    블루투스 또는 USB를 통해 로컬 기기에 연결하여 직접 제어할 수 있습니다.
+                </p>
+                
+                <!-- 블루투스 지원 상태 표시 -->
+                <div id="bluetoothStatus" class="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-md">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-blue-600">🔵</span>
+                        <span class="text-sm font-medium text-blue-800">블루투스 상태 확인 중...</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- 연결 타입 선택 -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-medium text-gray-700">연결 방식 선택</h3>
+                        <div class="flex space-x-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="connectionType" value="bluetooth" checked class="mr-2">
+                                <span class="text-sm">🔵 블루투스</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="connectionType" value="usb" class="mr-2">
+                                <span class="text-sm">🔌 USB</span>
+                            </label>
+                        </div>
+                        
+                        <button id="scanDevicesBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md text-sm font-medium transition">
+                            🔍 기기 검색
+                        </button>
+                        
+                        <!-- 검색 상태 표시 -->
+                        <div id="scanStatus" class="text-xs text-gray-500 text-center" style="display: none;">
+                            검색 중...
+                        </div>
+                    </div>
+
+                    <!-- 사용 가능한 기기 목록 -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-medium text-gray-700">사용 가능한 기기</h3>
+                        <div id="availableDevices" class="max-h-48 overflow-y-auto border rounded-md">
+                            <div class="p-4 text-center text-gray-500 text-sm">
+                                기기를 검색해보세요
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 연결/해제 버튼 -->
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button id="connectBtn" class="bg-green-600 hover:bg-green-700 text-white py-2 px-6 rounded-md text-sm font-medium transition" disabled>
+                        연결
+                    </button>
+                    <button id="disconnectBtn" class="bg-red-600 hover:bg-red-700 text-white py-2 px-6 rounded-md text-sm font-medium transition" style="display: none;">
+                        연결 해제
+                    </button>
+                </div>
+
+                <!-- 연결 상태 표시 -->
+                <div id="connectionStatus" class="mt-4 p-4 bg-gray-50 border border-gray-200 rounded-md" style="display: none;">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-green-600">●</span>
+                        <span class="text-sm font-medium text-gray-800" id="connectedDeviceName">
+                            기기에 연결되었습니다
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-1" id="connectionTypeText">
+                        연결 방식: 블루투스
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4W 메카넘 제어 섹션 -->
+        <section id="mechanismControl" class="content-section" style="display: none;">
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold mb-4">4W 메카넘 제어</h2>
+                <p class="mb-6 text-gray-600">
+                    연결된 기기의 4W 메카넘을 직접 제어할 수 있습니다. 방향 버튼으로 수동 제어하거나 예약 액션을 실행할 수 있습니다.
+                </p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- 방향 제어 -->
+                    <div class="space-y-6">
+                        <h3 class="text-lg font-medium text-gray-700">수동 제어</h3>
+                        
+                        <!-- 방향 버튼 -->
+                        <div class="flex flex-col items-center space-y-4">
+                            <!-- 전진 -->
+                            <button id="forwardBtn" class="w-16 h-16 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center text-2xl font-bold transition shadow-lg">
+                                ↑
+                            </button>
+                            
+                            <!-- 좌우 및 후진 -->
+                            <div class="flex items-center space-x-4">
+                                <button id="leftBtn" class="w-16 h-16 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center text-2xl font-bold transition shadow-lg">
+                                    ←
+                                </button>
+                                
+                                <!-- 정지 버튼 -->
+                                <button id="stopBtn" class="w-16 h-16 bg-red-500 hover:bg-red-600 text-white rounded-lg flex items-center justify-center text-xl font-bold transition shadow-lg">
+                                    ⏹
+                                </button>
+                                
+                                <button id="rightBtn" class="w-16 h-16 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center text-2xl font-bold transition shadow-lg">
+                                    →
+                                </button>
+                            </div>
+                            
+                            <!-- 후진 -->
+                            <button id="backwardBtn" class="w-16 h-16 bg-blue-500 hover:bg-blue-600 text-white rounded-lg flex items-center justify-center text-2xl font-bold transition shadow-lg">
+                                ↓
+                            </button>
+                        </div>
+
+                        <!-- 속도 제어 -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-gray-700">이동 속도</label>
+                            <div class="flex space-x-2">
+                                <button class="speed-btn flex-1 py-2 px-3 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-md text-sm transition" data-speed="0">
+                                    느리게
+                                </button>
+                                <button class="speed-btn flex-1 py-2 px-3 bg-blue-500 text-white rounded-md text-sm transition" data-speed="1">
+                                    보통
+                                </button>
+                                <button class="speed-btn flex-1 py-2 px-3 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-md text-sm transition" data-speed="2">
+                                    빠르게
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 예약 액션 -->
+                    <div class="space-y-6">
+                        <h3 class="text-lg font-medium text-gray-700">예약 액션</h3>
+                        
+                        <!-- 액션 선택 -->
+                        <div class="space-y-3">
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer transition hover:border-gray-300">
+                                <input type="radio" name="action" value="patrol" class="mr-3">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🚶</span>
+                                    <div>
+                                        <p class="font-medium text-sm">순찰 모드</p>
+                                        <p class="text-xs text-gray-500">정해진 경로를 따라 순찰</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer transition hover:border-gray-300">
+                                <input type="radio" name="action" value="dance" class="mr-3">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">💃</span>
+                                    <div>
+                                        <p class="font-medium text-sm">춤추기</p>
+                                        <p class="text-xs text-gray-500">음악에 맞춰 춤 동작 수행</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer transition hover:border-gray-300">
+                                <input type="radio" name="action" value="greeting" class="mr-3">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">👋</span>
+                                    <div>
+                                        <p class="font-medium text-sm">인사하기</p>
+                                        <p class="text-xs text-gray-500">사람을 인식하고 인사 동작</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer transition hover:border-gray-300">
+                                <input type="radio" name="action" value="cleaning" class="mr-3">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🧹</span>
+                                    <div>
+                                        <p class="font-medium text-sm">청소 모드</p>
+                                        <p class="text-xs text-gray-500">바닥 청소 및 정리</p>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-3 border rounded-lg cursor-pointer transition hover:border-gray-300">
+                                <input type="radio" name="action" value="custom" class="mr-3">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">⚙️</span>
+                                    <div>
+                                        <p class="font-medium text-sm">커스텀 액션</p>
+                                        <p class="text-xs text-gray-500">사용자 정의 동작</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- 액션 파라미터 설정 -->
+                        <div id="actionParams" class="space-y-4 p-4 bg-gray-50 rounded-lg" style="display: none;">
+                            <h4 class="font-medium text-gray-700">액션 설정</h4>
+                            
+                            <!-- 순찰 모드 파라미터 -->
+                            <div id="patrolParams" class="space-y-2" style="display: none;">
+                                <label class="block text-sm text-gray-600">순찰 경로</label>
+                                <select id="patrolRoute" class="w-full p-2 border rounded-md text-sm">
+                                    <option value="default">기본 경로</option>
+                                    <option value="custom1">커스텀 경로 1</option>
+                                    <option value="custom2">커스텀 경로 2</option>
+                                </select>
+                            </div>
+                            
+                            <!-- 춤 스타일 파라미터 -->
+                            <div id="danceParams" class="space-y-2" style="display: none;">
+                                <label class="block text-sm text-gray-600">춤 스타일</label>
+                                <select id="danceStyle" class="w-full p-2 border rounded-md text-sm">
+                                    <option value="pop">팝</option>
+                                    <option value="rock">락</option>
+                                    <option value="classical">클래식</option>
+                                </select>
+                            </div>
+                            
+                            <!-- 커스텀 액션 파라미터 -->
+                            <div id="customParams" class="space-y-2" style="display: none;">
+                                <label class="block text-sm text-gray-600">커스텀 명령</label>
+                                <input type="text" id="customCommand" placeholder="명령어를 입력하세요" class="w-full p-2 border rounded-md text-sm">
+                            </div>
+                        </div>
+
+                        <!-- 액션 실행 버튼 -->
+                        <button id="executeActionBtn" class="w-full py-3 px-4 rounded-lg font-medium transition bg-gray-400 cursor-not-allowed" disabled>
+                            액션 실행
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 상태 표시 -->
+                <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-md">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-blue-600">●</span>
+                            <span class="text-sm font-medium text-blue-800">연결 상태</span>
+                        </div>
+                        <span class="text-sm text-blue-600" id="controlStatus">
+                            대기 중
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 시스템 관리 섹션 -->
+        <section id="system" class="content-section" style="display: none;">
+            <div class="p-4 bg-white rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold mb-4">시스템 관리</h2>
+                <p class="mb-6 text-gray-600">
+                    로봇의 소프트웨어 업데이트, 네트워크 설정, 로그 확인 등 시스템 관련 작업을 수행합니다.
+                </p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- 왼쪽: 로봇 상태 및 연결 제어 -->
+                    <div class="bg-gray-100 p-6 rounded-lg">
+                        <h3 class="font-bold text-lg mb-4">로봇 상태 및 연결</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <button id="robotStatusBtn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                                    🤖 로봇 상태 확인
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2">
+                                <button id="resetBtn" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                                    🔄 리셋
+                                </button>
+                                <button id="stepConnectionBtn" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                                    🔗 단계별 연결
+                                </button>
+                                <button id="forceConnectionBtn" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                                    ⚡ 강제 연결
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 오른쪽: 로그 창 -->
+                    <div class="bg-gray-100 p-6 rounded-lg">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg">시스템 로그</h3>
+                            <button id="clearLogBtn" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-1 px-3 rounded text-sm transition">
+                                로그 초기화
+                            </button>
+                        </div>
+                        <div id="logWindow" class="bg-black text-green-400 p-4 rounded-lg h-64 overflow-y-auto font-mono text-sm">
+                            <div class="log-entry">[2024-01-01 12:00:00] 시스템 시작됨</div>
+                            <div class="log-entry">[2024-01-01 12:00:01] WiFi 연결 확인</div>
+                            <div class="log-entry">[2024-01-01 12:00:02] Bluetooth 연결 확인</div>
+                            <div class="log-entry">[2024-01-01 12:00:03] STM32 통신 확인</div>
+                            <div class="log-entry">[2024-01-01 12:00:04] API 서버 연결 확인</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+</body>
+</html>
