@@ -1,0 +1,66 @@
+{
+  "test_summary": {
+    "total_tests": 8,
+    "passed_tests": 2,
+    "overall_success": false,
+    "timestamp": 1758554541.3270006
+  },
+  "test_results": [
+    {
+      "test_name": "포트 검색",
+      "success": true,
+      "details": "총 3개 포트 발견, CH340: 1개",
+      "duration": 45.87038064002991,
+      "timestamp": 1758554433.4173467
+    },
+    {
+      "test_name": "연결 설정",
+      "success": false,
+      "details": "오류: 'cp949' codec can't encode character '\\u274c' in position 22: illegal multibyte sequence",
+      "duration": 0.0,
+      "timestamp": 1758554537.8242412
+    },
+    {
+      "test_name": "기본 통신",
+      "success": false,
+      "details": "연결되지 않음",
+      "duration": 0.0,
+      "timestamp": 1758554538.3245566
+    },
+    {
+      "test_name": "명령 실행",
+      "success": false,
+      "details": "연결되지 않음",
+      "duration": 0.0,
+      "timestamp": 1758554538.824834
+    },
+    {
+      "test_name": "시스템 진단",
+      "success": false,
+      "details": "연결되지 않음",
+      "duration": 0.0,
+      "timestamp": 1758554539.3253582
+    },
+    {
+      "test_name": "오류 복구",
+      "success": false,
+      "details": "연결되지 않음",
+      "duration": 0.0,
+      "timestamp": 1758554539.8258047
+    },
+    {
+      "test_name": "성능 모니터링",
+      "success": false,
+      "details": "연결되지 않음",
+      "duration": 0.0,
+      "timestamp": 1758554540.3261805
+    },
+    {
+      "test_name": "USB 포트 관리",
+      "success": true,
+      "details": "연결 시도 1회, 권한 오류 0회, 성공률 100.0%",
+      "duration": 2.09808349609375e-05,
+      "timestamp": 1758554540.8266513
+    }
+  ]
+}

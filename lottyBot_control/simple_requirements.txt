@@ -1,0 +1,10 @@
+# Simple Lotty 4W Controller Requirements
+# 최소한의 의존성만 포함
+
+# 시리얼 통신
+pyserial>=3.5
+
+# GUI (Python 기본 포함)
+# tkinter는 Python 기본 포함이므로 별도 설치 불필요
+
+# 추가 의존성 없음 - 최대한 단순화
